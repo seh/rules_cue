@@ -72,6 +72,17 @@ _DEFAULT_TOOL_VERSION = "v0.17.1"
 def known_release_versions():
     return _TOOLS_BY_RELEASE.keys()
 
+_CPU_CONSTRAINTS_BY_ARCH = {
+    "amd64": Label("@platforms//cpu:x86_64"),
+    "arm64": Label("@platforms//cpu:aarch64"),
+}
+
+_OS_CONSTRAINTS_BY_OS = {
+    "darwin": Label("@platforms//os:osx"),
+    "linux": Label("@platforms//os:linux"),
+    "windows": Label("@platforms//os:windows"),
+}
+
 _TOOL_REPO_PREFIX = "cue_tool"
 _TOOLCHAINS_REPO_NAME = _TOOL_REPO_PREFIX + "_toolchains"
 
@@ -102,12 +113,10 @@ def _download_tool_impl(ctx):
         substitutions = {
             "{extension}": ".exe" if os == "windows" else "",
             "{tool_name}": "cue",
-            "{toolchain_bzl}": str(Label("//tools/cue:toolchain.bzl")),
             "{toolchains_repo}": _TOOLCHAINS_REPO_NAME,
-            "{version}": version,
         },
     )
-    return None
+    return ctx.repo_metadata(reproducible = True)
 
 _download_tool = repository_rule(
     implementation = _download_tool_impl,
@@ -127,25 +136,23 @@ def _toolchains_impl(ctx):
     for platform in _TOOLS_BY_RELEASE[version].keys():
         tool_repo = _tool_repo_name(platform)
         platforms["{}_{}".format(platform.os, platform.arch)] = {
-            "binary": "@{}//:binary".format(tool_repo),
             "constraint_values": [
-                str(Label("//cue/private/tools:cpu_{}".format(platform.arch))),
-                str(Label("//cue/private/tools:os_{}".format(platform.os))),
+                str(_CPU_CONSTRAINTS_BY_ARCH[platform.arch]),
+                str(_OS_CONSTRAINTS_BY_OS[platform.os]),
             ],
-            "toolchain": "@{}//:toolchain".format(tool_repo),
+            "binary": "@{}//:binary".format(tool_repo),
         }
     ctx.template(
         "BUILD.bazel",
         Label("//cue/private/tools:BUILD.toolchains.bazel.template"),
         executable = False,
         substitutions = {
-            "{alias_visibility}": str(Label("//tools/cue:__pkg__")),
             "{platforms}": repr(platforms),
             "{tool_name}": "cue",
-            "{toolchain_type}": str(Label("//tools/cue:toolchain_type")),
-            "{version}": version,
+            "{toolchain_bzl}": str(Label("//tools/cue:toolchain.bzl")),
         },
     )
+    return ctx.repo_metadata(reproducible = True)
 
 _toolchains_repo = repository_rule(
     implementation = _toolchains_impl,

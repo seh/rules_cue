@@ -15,6 +15,7 @@ def _cue_impl(ctx):
     download_tool(
         version = maximal_selected_version(ctx, "cue"),
     )
+    return ctx.extension_metadata(reproducible = True)
 
 cue = module_extension(
     implementation = _cue_impl,

@@ -1,10 +1,55 @@
-alias(
-    name = "cue",
-    actual = "@cue_tool_toolchains//:cue",
+load(
+    "//cue/private/tools/cue:runtime.bzl",
+    "runtime_binary",
+    "runtime_declaration_toolchain",
+    "runtime_tool_declared",
+)
+
+# Work around Bazel issue 23846
+# (https://github.com/bazelbuild/bazel/issues/23846). A toolchain of
+# this type lacks a tool, and has the same constraint values as the
+# runtime toolchain declared beside it. With it, Bazel can determine
+# from constraint values whether a "cue" tool is registered for a
+# platform, without analyzing that tool itself.
+#
+# Once every supported Bazel version has the fix, remove this type, the
+# "runtime_declaration" target, the "_WORK_AROUND_BAZEL_ISSUE_23846"
+# constant, and everything that refers to any of them.
+toolchain_type(
+    name = "runtime_declaration_toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+toolchain_type(
+    name = "runtime_toolchain_type",
+    no_match_error = 'No "cue" tool is registered for this target platform. Declare one with the "cue_toolchains" macro, and register every toolchain that the macro declares.',
     visibility = ["//visibility:public"],
 )
 
 toolchain_type(
     name = "toolchain_type",
+    no_match_error = 'No "cue" tool is registered for any available execution platform. Declare one with the "cue_toolchains" macro, and register every toolchain that the macro declares.',
+    visibility = ["//visibility:public"],
+)
+
+runtime_declaration_toolchain(
+    name = "runtime_declaration",
+)
+
+runtime_tool_declared(
+    name = "runtime_tool_declared",
+)
+
+config_setting(
+    name = "has_runtime_toolchain",
+    flag_values = {":runtime_tool_declared": "True"},
+)
+
+runtime_binary(
+    name = "cue",
+    target_compatible_with = select({
+        ":has_runtime_toolchain": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
     visibility = ["//visibility:public"],
 )
