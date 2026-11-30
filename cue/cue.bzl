@@ -571,6 +571,7 @@ def _make_output_producing_action(ctx, cue_subcommand, mnemonic, description, au
         ],
         tools = [cue_tool],
         outputs = [ctx.outputs.result],
+        use_default_shell_env = True,
         mnemonic = mnemonic,
         progress_message = "Capturing the {} CUE configuration for target \"{}\"".format(description, ctx.label.name),
         toolchain = _cue_toolchain_type,

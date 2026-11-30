@@ -114,7 +114,9 @@ done <"${oldwd}/${extra_args_file}"
 # so-called "packageless files" being used as input. As we are
 # uncertain of which Bash we'll wind up using, aim to work around as
 # many of their mutually exclusive defects as possible.
-"${oldwd}/${cue}" "${subcommand}" --outfile "${oldwd}/${output_file}" \
+"${oldwd}/${cue}" \
+  "${subcommand}" \
+  --outfile "${oldwd}/${output_file}" \
   ${instance_path:+"${instance_path}${package_name:+:${package_name}}"} \
   ${packageless_file_args[@]+"${packageless_file_args[@]}"} \
   ${extra_args[@]+"${extra_args[@]}"} \
