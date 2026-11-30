@@ -1,6 +1,14 @@
 visibility("//cue/private/extensions")
 
 _TOOLS_BY_RELEASE = {
+    "v0.18.0": {
+        struct(os = "darwin", arch = "amd64"): "d122cb6717bc6b80240882a3a85ae5d364e5483e57829c185d58214bd93206e9",
+        struct(os = "darwin", arch = "arm64"): "9f8959a8a8bee82db08facd890b138f285c0b850b8b18125086761c0fded58a5",
+        struct(os = "linux", arch = "amd64"): "6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81",
+        struct(os = "linux", arch = "arm64"): "20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451",
+        struct(os = "windows", arch = "amd64"): "c2b17fc673b1395704cf4db657327c5f9da831edab5164531ec315ba05bb95b4",
+        struct(os = "windows", arch = "arm64"): "77e3ec0cb46bfbbf76967bd1bbdb94769084ddf489d77504f0c6a26e51d5ac82",
+    },
     "v0.17.1": {
         struct(os = "darwin", arch = "amd64"): "80aa026c3f47400c7bfc228b3422fd56b7c6c5ea4d70686f8d8f01ced716d3de",
         struct(os = "darwin", arch = "arm64"): "64921403f012a97f89494c03605db2fbf7d9daa77dc2631819ac4406cb2e8074",
@@ -33,41 +41,9 @@ _TOOLS_BY_RELEASE = {
         struct(os = "windows", arch = "amd64"): "e57180a908a5e35d8a2be00ba620b52fc6fdfc6e1400799d25bb53a115555b03",
         struct(os = "windows", arch = "arm64"): "e0bd483be9159144c1ed2a19ee722a1fc6ee18bfde173afe02637f0af8da501e",
     },
-    "v0.15.4": {
-        struct(os = "darwin", arch = "amd64"): "e64e6a9f30609ed619a203334a6404c46a9fb7685a86424f74c3c52a55ebfa1c",
-        struct(os = "darwin", arch = "arm64"): "2d324ba027447a7dab2e980f3ccfb7e15a3dd9096258b9f69205153e4c5b46cd",
-        struct(os = "linux", arch = "amd64"): "4709f0d3e9988b82192a205953fefdbb3637317a1cef63d84fe65b7b92ef95a3",
-        struct(os = "linux", arch = "arm64"): "f5a47ef6a6566849543b0ea84a7058c690bbb1492a1c101a6d62feaf59f8112e",
-        struct(os = "windows", arch = "amd64"): "d42e26a0fb09219fc1735326fb2188dadf7c8deab136698a55d793c0c15a6aaa",
-        struct(os = "windows", arch = "arm64"): "a19ce1f517879b1bb3f5cb815364a2ec74b0302b54a86f5802a2c56ae3b7ba97",
-    },
-    "v0.15.3": {
-        struct(os = "darwin", arch = "amd64"): "44f177363bb59453371d9bf3dd2097c6bd7fc0fccb2eaf2cfde8bc934c8ba174",
-        struct(os = "darwin", arch = "arm64"): "9b84bbd0ef1050b51328e4d9af47b2e88c772765d5c74594277417a4bc083a68",
-        struct(os = "linux", arch = "amd64"): "309bbe62ebb0e74a2b298d2808edb0eadfd19789ed0de259b61721f19e3b5ff0",
-        struct(os = "linux", arch = "arm64"): "db9e6b15d02f838c47b65e4c5184caf8456e389be28a274f5186e19fab335015",
-        struct(os = "windows", arch = "amd64"): "d291bd510887bf1308a6bc07c28d17c7f01bc75e7a885adacdbd30d6d6ecbd20",
-        struct(os = "windows", arch = "arm64"): "f7b72102bcf227800276bfb22d0d16cfcdaeceb79a1e99af492aaa3eea6bb839",
-    },
-    "v0.15.1": {
-        struct(os = "darwin", arch = "amd64"): "e761c85f060283d7c52b0b80e3ae57b569a0c4e7f7029bdbf38d7f079b2128bc",
-        struct(os = "darwin", arch = "arm64"): "9ee183ec8686675a0aea24f9f5cfb64235ee4e7583e8e771432a0bf58e64411a",
-        struct(os = "linux", arch = "amd64"): "aa282261245e9ab0d65b17ec3c7207f5231600106f7b26fc0c2e158b3937ca3f",
-        struct(os = "linux", arch = "arm64"): "6bb80ec3262c7cedf898a21e9e9481c86da54488f144788b1fa0a5dc01879a0b",
-        struct(os = "windows", arch = "amd64"): "516fa080c1af12578ff76a4165cc7bf14ad9bbe5d9724a0c07553860d038885e",
-        struct(os = "windows", arch = "arm64"): "bf789490a4c9b1fe2aec8b1b078fb5cdd428c4653fae1a0572cb75c1ade50ca7",
-    },
-    "v0.15.0": {
-        struct(os = "darwin", arch = "amd64"): "3674a0d19cf9bdd5c2ef68ca5e5adf7b2c2782956fd3fc08643ef59ae15a8a5d",
-        struct(os = "darwin", arch = "arm64"): "7fcdfd1774ead0b6d44971e2e157d2a2e3bf22e4d1dd6efb010e7a09cae88d1f",
-        struct(os = "linux", arch = "amd64"): "06925fc1e5174591cef0b1e42ac32cff4271804742cd20893de1793b6d82d460",
-        struct(os = "linux", arch = "arm64"): "8cd82e968dc0168cf9ea2efdb0f3ce4a3d97b7afd59c8d55cc40adb0a9aa7224",
-        struct(os = "windows", arch = "amd64"): "188931801ff39cd397589a7a271ede54ef0694900ca3f06bc9834dddbb3f39ae",
-        struct(os = "windows", arch = "arm64"): "a47d356e4ad3cd891df55c28c24763193f4973662be9ccc4704090083d89ff34",
-    },
 }
 
-_DEFAULT_TOOL_VERSION = "v0.17.1"
+_DEFAULT_TOOL_VERSION = "v0.18.0"
 
 def known_release_versions():
     return _TOOLS_BY_RELEASE.keys()
