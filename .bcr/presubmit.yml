@@ -6,7 +6,7 @@ matrix: &matrix
   - rockylinux8
   - ubuntu2404
   # Some valid invocations of the "cue" tool can't succeed (e.g. use
-  # of the "path" and "expression" rules attributes) until we resolve
+  # of the "path" and "expression" rule attributes) until we resolve
   # or find a reliable workaround for the following issue:
   #
   #   https://github.com/bazelbuild/bazel/issues/17487
