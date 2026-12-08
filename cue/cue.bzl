@@ -349,10 +349,10 @@ def _cue_instance_impl(ctx):
     else:
         ancestor_instance = ctx.attr.ancestor[CUEInstanceInfo]
         module = ancestor_instance.module
-        for dep in ctx.attr.deps:
-            instance = dep[CUEInstanceInfo]
-            if instance.module != module:
-                fail("""dependency {} of instance {} is not part of CUE module "{}"; got "{}" instead""".format(dep, ctx.label, module, dep.module))
+    for dep in ctx.attr.deps:
+        instance = dep[CUEInstanceInfo]
+        if instance.module != module:
+            fail("""dependency {} of instance {} is not part of CUE module "{}"; got "{}" instead""".format(dep.label, ctx.label, module.module_file.owner, instance.module.module_file.owner))
 
     instance_directory_path = _cue_instance_directory_path(ctx)
     module_root_directory = _cue_module_root_directory_path(ctx, module)
