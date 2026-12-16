@@ -1,6 +1,14 @@
 visibility("//cue/private/extensions")
 
 _TOOLS_BY_RELEASE = {
+    "v0.18.1": {
+        struct(os = "darwin", arch = "amd64"): "157a2c72234f8442eed708dd78c4494c51cab497fcf9fc93413c3fde2e41e8ae",
+        struct(os = "darwin", arch = "arm64"): "c12ca54c1badddea1422e14c5a1276abc38b107e1cf32b4aeb2df57403f78347",
+        struct(os = "linux", arch = "amd64"): "94ea726212617b7bcfaca76d93f4750828c5f4998e52f787d04f14ac159dde39",
+        struct(os = "linux", arch = "arm64"): "a1bf67ed18efb1d8ba1d76c15246bd8e948765860add6067b0bab383b1380be1",
+        struct(os = "windows", arch = "amd64"): "90e90e51bdfdaa55922071b0df2ca40b9cef9f8b72d3e803c711b0b1368465e5",
+        struct(os = "windows", arch = "arm64"): "72b8c53078c15f8d13c525aee30ba08390f26ff6d94fcb8e96fd7d651c0b9a25",
+    },
     "v0.18.0": {
         struct(os = "darwin", arch = "amd64"): "d122cb6717bc6b80240882a3a85ae5d364e5483e57829c185d58214bd93206e9",
         struct(os = "darwin", arch = "arm64"): "9f8959a8a8bee82db08facd890b138f285c0b850b8b18125086761c0fded58a5",
@@ -43,7 +51,7 @@ _TOOLS_BY_RELEASE = {
     },
 }
 
-_DEFAULT_TOOL_VERSION = "v0.18.0"
+_DEFAULT_TOOL_VERSION = "v0.18.1"
 
 def known_release_versions():
     return _TOOLS_BY_RELEASE.keys()
